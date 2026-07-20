@@ -17,7 +17,7 @@ An autonomous AI chatbot assistant built specifically for Roblox, powered by the
 
 ---
 
-## 🛠️ Setup Guide
+## Setup Guide
 
 ### Step 1: Install Required Software
 1. Install [Python](https://www.python.org/downloads/). When installing, make sure to check the box that says **"Add Python.exe to PATH"** at the bottom of the installer!
@@ -41,7 +41,7 @@ Because your monitor is a different size and resolution than others, the bot nee
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
 Simply double-click `run_bot.bat` while in a Roblox game, and type `jarvis ` in the chat to test it! 
 
