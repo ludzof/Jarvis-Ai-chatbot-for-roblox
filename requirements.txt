@@ -1,0 +1,6 @@
+pillow
+pytesseract
+google-generativeai
+pydirectinput
+keyboard
+python-dotenv
