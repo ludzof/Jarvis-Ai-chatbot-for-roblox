@@ -103,6 +103,9 @@ def get_ai_response(prompt):
         if e.response.status_code == 429:
             log(f"\n[GOOGLE API ERROR 429] You have hit a hard limit! Google says: {e.response.text}")
             return "I am receiving too many requests, sir. Please wait a moment."
+        if e.response.status_code == 503:
+            log(f"\n[GOOGLE API ERROR 503] Google servers are overloaded: {e.response.text}")
+            return "My connection to Google's servers is temporarily overloaded. Please try again in a minute."
         log(f"\n[GOOGLE API ERROR] {e.response.text}")
         return "I'm sorry, I encountered a network error."
     except Exception as e:
