@@ -88,7 +88,7 @@ def get_ai_response(prompt):
                 }]
             }]
         }
-        response = requests.post(url, headers=headers, json=data)
+        response = requests.post(url, headers=headers, json=data, timeout=10)
         response.raise_for_status()
         result = response.json()
         
@@ -99,6 +99,9 @@ def get_ai_response(prompt):
         update_status_bar()
         
         return result["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except requests.exceptions.Timeout:
+        log("\n[GOOGLE API ERROR] Request timed out after 10 seconds.")
+        return "I'm sorry, Google's servers are too slow to respond right now."
     except requests.exceptions.HTTPError as e:
         if e.response.status_code == 429:
             log(f"\n[GOOGLE API ERROR 429] You have hit a hard limit! Google says: {e.response.text}")
