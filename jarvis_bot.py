@@ -153,17 +153,7 @@ def main():
         
         raw_lines = [line.strip() for line in chat_text.lower().split('\n') if line.strip() != '']
         
-        messages = []
-        for line in raw_lines:
-            if ':' in line or ']' in line:
-                messages.append(line)
-            else:
-                if messages:
-                    messages[-1] += " " + line
-                else:
-                    messages.append(line)
-        
-        bottom_messages = messages[-3:]
+        bottom_messages = raw_lines[-4:]
         
         global last_debug_text
         current_debug_text = " | ".join(bottom_messages)
@@ -175,7 +165,8 @@ def main():
             if "jarvis" in msg:
                 match = re.search(r'jarvis\b[,\s]*(.*)', msg)
                 if match:
-                    question = match.group(1).strip()
+                    # Cap the question length to 100 chars to prevent massive OCR blobs
+                    question = match.group(1).strip()[:100]
                     if question.startswith(':') or question.startswith(']'):
                         continue
                     
